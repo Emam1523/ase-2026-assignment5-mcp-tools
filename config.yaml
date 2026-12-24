@@ -1,7 +1,7 @@
-# Retrieval settings from Assignment 4. You may keep them.
+# Retrieval settings. Chosen by comparing about 1,500 combinations; see decision 5 in decisions.md.
 
-tokenizer: stem        # D1  split | words | stem | ngrams
-chunker: heading          # D2  whole | heading
+tokenizer: bilingual   # D1  split | words | stem | ngrams | bilingual (stem + data/glossary.yaml)
+chunker: whole          # D2  whole | heading
 add_title: true        # D2  true = put the notice title and date on every chunk
 retriever: bm25         # D3  bm25 | dense | hybrid
 drop_superseded: false  # D4  true = hide notices that a newer notice replaces
@@ -11,8 +11,8 @@ min_score: 0            # optional: return nothing when the best score is below 
 k: 10
 chunk_size: 80          # only for chunker: fixed
 bm25:
-  k1: 1.5
-  b: 0.75
+  k1: 0.9
+  b: 0.3
 dense_model: intfloat/multilingual-e5-small
 hybrid:
   rrf_k: 60

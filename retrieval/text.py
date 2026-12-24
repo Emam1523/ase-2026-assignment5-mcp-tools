@@ -1,6 +1,9 @@
 """Tokenizers and chunkers. Decisions D1 (tokenizer) and D2 (chunking) live here."""
 import re
 import unicodedata
+from pathlib import Path
+
+import yaml
 
 BN_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 # Python's \w does not match Bangla vowel signs (া ি ে ...), so r"\w+" cuts
@@ -8,6 +11,10 @@ BN_TO_ASCII = str.maketrans("০১২৩৪৫৬৭৮৯", "0123456789")
 WORD = re.compile(r"[\w\u0980-\u09FF]+")
 # A heading is a numbered line: "1. General" or "১. সাধারণ"
 HEADING = re.compile(r"^[0-9০-৯]+\.\s+\S", re.MULTILINE)
+
+# A course code typed without a space: cse4115
+COURSE_CODE = re.compile(r"\b([a-z]{3,4})(\d{3,4})\b")
+GLOSSARY_FILE = Path(__file__).resolve().parent.parent / "data" / "glossary.yaml"
 
 # Longest first, so "গুলোর" is tried before "র".
 BN_SUFFIXES = sorted([unicodedata.normalize("NFC", x) for x in ["গুলো", "গুলি", "গুলোর", "দের", "রা", "ের", "য়ের", "কে", "তে", "য়", "র", "এ", "টি", "টা"]],
@@ -46,7 +53,31 @@ def tok_ngrams(text, n=3):
     return out
 
 
-TOKENIZERS = {"split": tok_split, "words": tok_words, "stem": tok_stem, "ngrams": tok_ngrams}
+def load_glossary(path=GLOSSARY_FILE):
+    """{word: main word} for every word in the list, with and without its Bangla ending."""
+    with open(path, encoding="utf-8") as f:
+        groups = yaml.safe_load(f)
+    glossary = {}
+    for main, others in groups.items():
+        for word in [main, *others]:
+            glossary[tok_words(word)[0]] = main
+            glossary.setdefault(tok_stem(word)[0], main)
+    return glossary
+
+
+GLOSSARY = load_glossary()
+
+
+def tok_bilingual(text):
+    """tok_stem, then one shared word per idea: ফি, ফির, fees -> fee. Also splits cse4115 into cse 4115."""
+    out = []
+    for word in tok_words(COURSE_CODE.sub(r"\1 \2", text.lower())):
+        stem = tok_stem(word)[0]
+        out.append(next((GLOSSARY[w] for w in (word, stem, word.removesuffix("ে")) if w in GLOSSARY), stem))
+    return out
+
+
+TOKENIZERS = {"split": tok_split, "words": tok_words, "stem": tok_stem, "ngrams": tok_ngrams, "bilingual": tok_bilingual}
 
 
 def chunk_whole(notice, size):
