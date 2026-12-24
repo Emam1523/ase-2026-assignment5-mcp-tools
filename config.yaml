@@ -1,0 +1,20 @@
+# Retrieval settings from Assignment 4. You may keep them.
+
+tokenizer: stem        # D1  split | words | stem | ngrams
+chunker: heading          # D2  whole | heading
+add_title: true        # D2  true = put the notice title and date on every chunk
+retriever: bm25         # D3  bm25 | dense | hybrid
+drop_superseded: false  # D4  true = hide notices that a newer notice replaces
+
+# You do not need to change anything below this line.
+min_score: 0            # optional: return nothing when the best score is below this (0 = always answer)
+k: 10
+chunk_size: 80          # only for chunker: fixed
+bm25:
+  k1: 1.5
+  b: 0.75
+dense_model: intfloat/multilingual-e5-small
+hybrid:
+  rrf_k: 60
+  weight_bm25: 1.0
+  weight_dense: 1.0

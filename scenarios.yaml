@@ -1,0 +1,193 @@
+# Scenario cards for Assignment 5. Find yours with: python -m scenario <your roll>
+1501:
+  client: exam_office
+  constraint: bangla_only
+  personal_notice: IIT-2026-201
+  rate_limit_per_min: 10
+  token_budget: 400
+1502:
+  client: exam_office
+  constraint: read_only
+  personal_notice: IIT-2026-202
+  rate_limit_per_min: 10
+  token_budget: 600
+1503:
+  client: bangla_voice
+  constraint: tiny_answers
+  personal_notice: IIT-2026-203
+  rate_limit_per_min: 20
+  token_budget: 300
+1504:
+  client: whatsapp_bot
+  constraint: audit_everything
+  personal_notice: IIT-2026-204
+  rate_limit_per_min: 10
+  token_budget: 600
+1505:
+  client: partner_http
+  constraint: read_only
+  personal_notice: IIT-2026-205
+  rate_limit_per_min: 10
+  token_budget: 600
+1506:
+  client: exam_office
+  constraint: never_break
+  personal_notice: IIT-2026-206
+  rate_limit_per_min: 30
+  token_budget: 500
+1507:
+  client: nightly_script
+  constraint: read_only
+  personal_notice: IIT-2026-207
+  rate_limit_per_min: 30
+  token_budget: 500
+1508:
+  client: partner_http
+  constraint: bangla_only
+  personal_notice: IIT-2026-208
+  rate_limit_per_min: 20
+  token_budget: 600
+1509:
+  client: faculty_agent
+  constraint: audit_everything
+  personal_notice: IIT-2026-209
+  rate_limit_per_min: 10
+  token_budget: 600
+1510:
+  client: faculty_agent
+  constraint: never_break
+  personal_notice: IIT-2026-210
+  rate_limit_per_min: 20
+  token_budget: 400
+1511:
+  client: whatsapp_bot
+  constraint: tiny_answers
+  personal_notice: IIT-2026-211
+  rate_limit_per_min: 10
+  token_budget: 300
+1512:
+  client: nightly_script
+  constraint: never_break
+  personal_notice: IIT-2026-212
+  rate_limit_per_min: 30
+  token_budget: 400
+1513:
+  client: faculty_agent
+  constraint: bangla_only
+  personal_notice: IIT-2026-213
+  rate_limit_per_min: 30
+  token_budget: 500
+1514:
+  client: faculty_agent
+  constraint: read_only
+  personal_notice: IIT-2026-214
+  rate_limit_per_min: 20
+  token_budget: 500
+1515:
+  client: bangla_voice
+  constraint: read_only
+  personal_notice: IIT-2026-215
+  rate_limit_per_min: 10
+  token_budget: 600
+1516:
+  client: nightly_script
+  constraint: tiny_answers
+  personal_notice: IIT-2026-216
+  rate_limit_per_min: 30
+  token_budget: 300
+1517:
+  client: partner_http
+  constraint: audit_everything
+  personal_notice: IIT-2026-217
+  rate_limit_per_min: 20
+  token_budget: 600
+1518:
+  client: partner_http
+  constraint: never_break
+  personal_notice: IIT-2026-218
+  rate_limit_per_min: 20
+  token_budget: 400
+1519:
+  client: exam_office
+  constraint: audit_everything
+  personal_notice: IIT-2026-219
+  rate_limit_per_min: 30
+  token_budget: 600
+1520:
+  client: nightly_script
+  constraint: bangla_only
+  personal_notice: IIT-2026-220
+  rate_limit_per_min: 20
+  token_budget: 500
+1521:
+  client: bangla_voice
+  constraint: never_break
+  personal_notice: IIT-2026-221
+  rate_limit_per_min: 30
+  token_budget: 500
+1522:
+  client: bangla_voice
+  constraint: audit_everything
+  personal_notice: IIT-2026-222
+  rate_limit_per_min: 20
+  token_budget: 400
+1523:
+  client: nightly_script
+  constraint: audit_everything
+  personal_notice: IIT-2026-223
+  rate_limit_per_min: 30
+  token_budget: 500
+1524:
+  client: faculty_agent
+  constraint: tiny_answers
+  personal_notice: IIT-2026-224
+  rate_limit_per_min: 10
+  token_budget: 300
+1525:
+  client: partner_http
+  constraint: tiny_answers
+  personal_notice: IIT-2026-225
+  rate_limit_per_min: 20
+  token_budget: 300
+1526:
+  client: whatsapp_bot
+  constraint: read_only
+  personal_notice: IIT-2026-226
+  rate_limit_per_min: 10
+  token_budget: 400
+1527:
+  client: bangla_voice
+  constraint: bangla_only
+  personal_notice: IIT-2026-227
+  rate_limit_per_min: 30
+  token_budget: 500
+1528:
+  client: whatsapp_bot
+  constraint: bangla_only
+  personal_notice: IIT-2026-228
+  rate_limit_per_min: 10
+  token_budget: 600
+1529:
+  client: exam_office
+  constraint: tiny_answers
+  personal_notice: IIT-2026-229
+  rate_limit_per_min: 20
+  token_budget: 300
+1530:
+  client: whatsapp_bot
+  constraint: never_break
+  personal_notice: IIT-2026-230
+  rate_limit_per_min: 20
+  token_budget: 500
+1531:
+  client: exam_office
+  constraint: bangla_only
+  personal_notice: IIT-2026-231
+  rate_limit_per_min: 20
+  token_budget: 500
+1532:
+  client: exam_office
+  constraint: read_only
+  personal_notice: IIT-2026-232
+  rate_limit_per_min: 20
+  token_budget: 400
