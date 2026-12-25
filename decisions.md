@@ -92,13 +92,13 @@ What my server does with the club notice IIT-2026-155: the contest details stay 
 
 ## Agent log
 
-Agent: Claude Code (Claude Opus 5.6).
+Agent: Claude Code (Claude Opus 5.6). "Me" is what I did myself. "Agent" is what the agent checked and reported to me.
 
 | What I asked the agent for | What I checked first | What I checked after |
 |----------------------------|----------------------|----------------------|
-| Read the starter, find my card, audit `community/` without running it | TODO | TODO |
-| Propose a design for my card, with the cost of each choice | TODO | TODO |
-| Build the design I approved, tests first | TODO | TODO |
-| Test all search and size-limit combinations and switch to the best | TODO | TODO |
-| Test whether a separate small Claude model picks the right tool from the descriptions alone (20 messages) | TODO | TODO |
-| Draft this file | TODO | TODO |
+| Read the starter, find my card, audit `community/` without running it | Me: gave it the assignment text. Agent: printed my card with `python -m scenario 1523`. | Agent: compared the audit's line numbers with the source files. |
+| Propose a design for my card, with the cost of each choice | Me: got a table of choices, reasons and costs before any code was written. | Me: approved the design and told it to build. |
+| Build the design, tests first | Agent: ran the new tests on the starter and saw them fail where the starter was wrong. | Me: ran `clients/nightly.py` (OK) and the full test suite (44 passed) on my laptop. Agent: sent 240 old-style calls to the starter and the new server and compared the answers. |
+| Test all search and size-limit combinations and switch to the best | Me: asked whether the first decisions were really the best of all combinations. The search settings were not. | Agent: checked the winner on 33 fresh questions, and ran the suite on Windows and on Linux with Python 3.12. |
+| Test whether a separate small Claude model picks the right tool from the descriptions alone | Me: approved the test. Agent: saved the expected answers before it started. | Agent: right tool for 20 of 20 messages; right notice for 17 of 17 calls on the real server. |
+| Draft this file, including this log | Me: told it my instructor said to skip the change request. | Me: had it explain all five decisions to me. |
