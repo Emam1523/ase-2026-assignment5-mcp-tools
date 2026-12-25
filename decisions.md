@@ -68,11 +68,11 @@ What my server does with the club notice IIT-2026-155: the contest details stay 
 
 ## Change request (from 13 December)
 
-What changed, how old callers keep working, and the test that proves it:
+**What changed:** nothing. My instructor told me to skip the change request.
 
-**TODO: not done yet.** The change request still has to be added.
+**How old callers keep working:** `search_notices(query, max_results)` keeps its name, inputs, default and result shape. I only added fields (`id`, `official`, `replaced_by`, `warning`); none was renamed or removed. An old call that still sends `user_role` is accepted, but the value is ignored. Three things differ on purpose: long results stop at 500 tokens, matches may come in a different order because search improved, and the club notice loses its planted section.
 
-Old callers today: `test_old_search_call_returns_every_starter_field_unchanged` in `tests/test_tools.py` and `clients/nightly.py`, both run in CI.
+**The tests that prove it:** `test_old_search_call_returns_every_starter_field_unchanged` and `test_old_search_call_still_returns_structured_content` in `tests/test_tools.py`, plus `clients/nightly.py` itself. CI runs all of them on every push.
 
 ## Audit of `community/`
 
